@@ -1,9 +1,11 @@
 # Local Template System
 
-Current company default: [approved-original-layout.md](approved-original-layout.md), approved 2026-10-03. Preserve original company layouts while improving content. The dated four-page Amex reference lives in `sketch_refs/amex_approved_20261002/` under the template root and GitHub repository; never reuse its historical data as current.
+> **当前默认标准（2026-12-25+）**：上市公司四页经营分析图默认使用 **Editorial Pro v2** 统一渲染引擎 `/Users/jiangming/templates/scripts/top10_renderer.py`（见 [editorial-pro-v2-standard.md](editorial-pro-v2-standard.md)）及五道硬门禁 `/Users/jiangming/templates/scripts/post_render_auditor.py`（见 [five-gate-verification-protocol.md](five-gate-verification-protocol.md)）。投资人/基金 13F 持仓三图组继续使用下方 `investor_infographic.py` + `sketch_refs/` 流程。
 
 ## What Exists
 
+- `/Users/jiangming/templates/scripts/top10_renderer.py` is the **default Editorial Pro v2 four-page company operating-analysis engine** (`960px` CSS → `@3x` `2880px` PNG, with inline Gates 1–4 audit and signoff reset).
+- `/Users/jiangming/templates/scripts/post_render_auditor.py` is the **hard-enforced Five-Gate auditor and `--verify-release` gate** for both company and `--mode holding` batches.
 - `/Users/jiangming/templates/investor_infographic.py` creates the orange investor/fund holding-analysis long image.
 - `/Users/jiangming/templates/company_infographic.py` is the legacy orange company operating-analysis renderer and is opt-in for current work.
 - `/Users/jiangming/templates/company_visual_standard_v2.py` contains the current shared `经营之道` and `经营全景` visual contract.

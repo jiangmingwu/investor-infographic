@@ -2,7 +2,11 @@
 
 Use this schema before generating listed-company operating-analysis images. The packet is the audit contract between research, templates, and image review: research fills the packet first, rendering reads from it, and validation fails before delivery if the packet lacks evidence.
 
-Apply [approved-original-layout.md](approved-original-layout.md): content/evidence improvements must not replace the company's approved visual design. The Amex files are historical layout references, not current source data.
+Follow [editorial-pro-v2-standard.md](editorial-pro-v2-standard.md) and [five-gate-verification-protocol.md](five-gate-verification-protocol.md) as the active production and verification contract (the older 2026-10-03 Amex notes in `approved-original-layout.md` are retained only as historical reference).
+- **Schema vs. Rendered HTML distinction (Editorial Pro v2)**:
+  - Keep `core_drivers[].industry_meaning` (starting with `行业含义：`) in `research_packet.json` for schema compatibility with `validate_company_packet.py`, **but NEVER render the `行业含义：` prefix on the visible P2 HTML/PNG page**.
+  - On P4 (`management_culture`), render only `做法：` and highlighted `案例/数字`; **NEVER render a `可借鉴机制与边界` block**.
+  - Record an explicit `as_of` date and matching `(company_id, security_id)` provenance for paired current/historical dividend yields and stock price series.
 
 ## Required Root Fields
 
@@ -81,7 +85,7 @@ Each item must include:
 }
 ```
 
-Hard rule: every core card needs `量化证据 + 行业含义`. A business description without a directly related number, industry rank, share, installed base, business revenue mix, margin, retention, capacity, certified customers, or another hard indicator is not enough.
+Hard rule: every core card in the **research packet** needs `量化证据 + 行业含义`. **In rendered Editorial Pro v2 P2 HTML/PNG, omit the visible `行业含义：` prefix** (keep the concise plain-language takeaway without the label prefix). A business description without a directly related number, industry rank, share, installed base, business revenue mix, margin, retention, capacity, certified customers, or another hard indicator is not enough.
 
 The metric must prove the specific card, not merely prove that the parent company is large. `当前市值`、CompaniesMarketCap 排名、员工人数、公司总营收、公司总利润、泛泛的“全球龙头” are invalid substitutes. Company-wide revenue/profit may be used only if the card explicitly proves the named business's revenue share, profit contribution, or position in that business. If no reliable quantitative evidence can be found, omit the card or describe it as an ordinary business; do not call it a moat.
 

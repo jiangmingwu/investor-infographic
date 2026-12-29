@@ -1,4 +1,11 @@
-# 最新默认：运通内容标准，原版公司排版
+# 历史归档：运通原版排版参考（已被 Editorial Pro v2 取代为默认）
+
+> [!IMPORTANT]
+> **生效状态更新（2026-12-25+）**：自 2026-12-25 起，江明已定型 **Editorial Pro v2** 作为全机所有新建与更新上市公司四页图的**唯一默认标准**，并写死**五道硬门禁独立复核流程**。请优先遵循：
+> - 主制作标准：[editorial-pro-v2-standard.md](editorial-pro-v2-standard.md)
+> - 强制复核协议：[five-gate-verification-protocol.md](five-gate-verification-protocol.md)
+>
+> 本文仅作 2026-10-03 运通试稿历史方法与老版单家维护查阅；若与 Editorial Pro v2 冲突（例如“不改版 CSS”、“P2 可见卡片印 `行业含义：` 前缀”），**一律以 `editorial-pro-v2-standard.md` 与 `top10_renderer.py` 为准**。
 
 2026-10-03 用户确认，将美国运通 2026-10-02 四图试稿的内容与保留原排版的方法用于后续原版公司图。**提升证据和表达，不重新设计。** 本规则适用于公司四图，不改变基金持仓图，不启用邮件，也不自动授权重做历史图片。
 

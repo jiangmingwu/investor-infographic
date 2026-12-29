@@ -10,9 +10,9 @@
 |:---:|:---:|:---:|:---:|
 | 基本信息、业务范围、上市以来股价走势 | 商业逻辑、核心业务与硬指标、战略动作 | 六项财务估值、分部、资本配置、机构持仓 | 人与组织、具体做法与案例 |
 
-完整口径见 [`docs/CURRENT_STANDARD.md`](docs/CURRENT_STANDARD.md)。旧版公司橙色长图仅在明确点名或维护历史批次时生成；投资人/基金的橙色长图流程保持不变。
+完整口径见 [`docs/CURRENT_STANDARD.md`](docs/CURRENT_STANDARD.md) 与单一权威技能入口 [`skills/investor-infographic/SKILL.md`](skills/investor-infographic/SKILL.md)。旧版公司橙色长图仅在明确点名或维护历史批次时生成；投资人/基金的橙色长图流程保持不变。
 
-**最新批准版（2026-10-03）**：采用美国运通试稿的内容标准，保持每家公司原版排版、品牌色、字体和手绘小图标。只增强量化证据、清晰解释与文化案例，不做通用化重设计。[四页自包含 HTML 参考](sketch_refs/amex_approved_20261002/)是带日期的历史样例，不能直接复用其中行情或持仓数据。执行时先读[原版排版规则](skills/investor-infographic/references/approved-original-layout.md)。
+**当前唯一权威标准（2026-12-29 固化定型 · Editorial Pro v2 + 五道硬门禁）**：全机与本仓库已统一固化为 **Editorial Pro v2** 引擎（[`scripts/top10_renderer.py`](scripts/top10_renderer.py)）+ **强制五道关口独立双复核**（[`scripts/post_render_auditor.py`](scripts/post_render_auditor.py) `--verify-release` 返回 `RELEASE APPROVED`）。旧「技能包二（`investor-infographic-2`）」已永久废弃删除。执行前先读 [Editorial Pro v2 制作标准](skills/investor-infographic/references/editorial-pro-v2-standard.md) 与 [五道关口独立复核协议](skills/investor-infographic/references/five-gate-verification-protocol.md)。[运通四页 HTML 参考](sketch_refs/amex_approved_20261002/)保留为历史排版归档查阅，不能直接复用其行情或作为默认标准。
 
 ## 当前仓库规模
 
@@ -60,7 +60,20 @@ cd investor-infographic
 pip install Pillow
 ```
 
-### 生成橙色长图
+### Editorial Pro v2 渲染与五道硬门禁校验（现行默认）
+```bash
+# 1. 渲染前底稿 Schema 校验
+python3 skills/investor-infographic/scripts/validate_company_packet.py <research_packet.json>
+
+# 2. 内联关口 1-4 自动化严格审计（P0/P1 直接阻断）
+python3 scripts/post_render_auditor.py "<输出目录>" --strict
+
+# 3. 关口 5 独立隔离双复核签收后的唯一合法放行命令（必须返回 RELEASE APPROVED, exit 0）
+python3 scripts/post_render_auditor.py "<输出目录>" --verify-release
+# 基金/投资人 13F 持仓图加参数：--mode holding
+```
+
+### 生成橙色长图（投资人/基金 13F 默认，公司旧版按需）
 ```bash
 # 基本用法
 python3 investor_infographic.py data_buffett

@@ -53,7 +53,7 @@ Use <palette>.
 
 ## Helper Script
 
-Script path: `/Users/jiangming/.codex/skills/investor-infographic/scripts/generate_gpt_image.py`
+Script path: `/Users/jiangming/.claude/skills/investor-infographic/scripts/generate_gpt_image.py`
 
 Prerequisites:
 
@@ -63,7 +63,7 @@ Prerequisites:
 Example:
 
 ```bash
-python3 /Users/jiangming/.codex/skills/investor-infographic/scripts/generate_gpt_image.py \
+python3 /Users/jiangming/.claude/skills/investor-infographic/scripts/generate_gpt_image.py \
   --prompt-file /tmp/prompt.txt \
   --output "/Users/jiangming/持仓分析/<folder>/<slug>_gpt_image_asset.png" \
   --size 1536x1024 \
